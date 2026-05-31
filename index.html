@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>银龄乐学关爱服务·合作单位优惠</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Roboto, Arial, sans-serif;
+            padding: 16px 12px 40px 12px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* 头部标题 */
+        .header-title {
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #1e7b9e 0%, #2c9cb3 100%);
+            border-radius: 32px;
+            padding: 20px 16px;
+            color: white;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+        }
+        .header-title .line1 {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+        .header-title .line2 {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        .header-title .sub {
+            font-size: 15px;
+            opacity: 0.9;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            padding-top: 10px;
+            margin-top: 4px;
+        }
+
+        /* 统一说明 + 福利卡片 */
+        .notice-card {
+            background: #fff9e6;
+            border-radius: 24px;
+            padding: 16px 18px;
+            margin-bottom: 20px;
+            border-left: 5px solid #f5a623;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .notice-card p {
+            font-size: 16px;
+            line-height: 1.45;
+            margin-bottom: 10px;
+            color: #4a3b1c;
+        }
+        .notice-card .section-title {
+            font-weight: 700;
+            font-size: 17px;
+            margin-top: 8px;
+            margin-bottom: 6px;
+            color: #c46f1a;
+        }
+        .notice-card .indent-list {
+            margin-left: 20px;
+            margin-bottom: 8px;
+        }
+        .notice-card .indent-list li {
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+        .notice-card .small-note {
+            font-size: 13px;
+            color: #8a7a5c;
+            margin-top: 10px;
+            border-top: 1px dashed #e5d5b0;
+            padding-top: 8px;
+        }
+
+        /* 折叠卡片样式 */
+        .card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            overflow: hidden;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+            cursor: pointer;
+            background: white;
+            transition: background 0.2s;
+        }
+        .card-header:active {
+            background: #f9f9f9;
+        }
+        .title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1f2f3e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .title .emoji {
+            font-size: 24px;
+        }
+        .arrow {
+            font-size: 22px;
+            color: #9aaebf;
+            transition: transform 0.3s;
+        }
+        .card.active .arrow {
+            transform: rotate(180deg);
+        }
+        .card-content {
+            max-height: 0;
+            padding: 0 20px;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: #fefefe;
+            border-top: 1px solid #f0f0f0;
+        }
+        .card.active .card-content {
+            max-height: 1000px;
+            padding: 16px 20px 24px 20px;
+        }
+        .coupon-item {
+            font-size: 16px;
+            line-height: 1.55;
+            color: #2c3e50;
+            margin-bottom: 12px;
+            padding-left: 8px;
+            border-left: 3px solid #6ab0de;
+        }
+        .highlight {
+            background: #fef1cf;
+            padding: 2px 8px;
+            border-radius: 16px;
+            font-weight: 600;
+            color: #c46f1a;
+        }
+        .info-line {
+            font-size: 14px;
+            color: #6c86a3;
+            margin-top: 8px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .small-note {
+            font-size: 13px;
+            color: #8fabbd;
+            margin-top: 12px;
+            padding-top: 8px;
+            border-top: 1px dashed #e2e8f0;
+        }
+        footer {
+            text-align: center;
+            font-size: 12px;
+            color: #b0c4d9;
+            margin-top: 24px;
+            padding: 16px;
+        }
+        ul {
+            list-style: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- 两行标题 + 副标题 -->
+    <div class="header-title">
+        <div class="line1">齐齐哈尔老年大学</div>
+        <div class="line2">银龄乐学关爱服务平台</div>
+        <div class="sub">合作单位 · 专属优惠政策</div>
+    </div>
+
+    <!-- 统一说明 + 银龄乐学卡专属福利 -->
+    <div class="notice-card">
+        <p>📌 统一说明：以下所有商家优惠，均需持【银龄乐学卡】方可享受。</p>
+        <div class="section-title">🎁 办卡即享福利</div>
+        <ul class="indent-list">
+            <li>• 15元优惠券（办卡后另行发放）</li>
+            <li>• 18元助学优惠券（秋季持卡缴学费时自动抵扣）</li>
+        </ul>
+        <div class="section-title">🎲 消费额外惊喜</div>
+        <ul class="indent-list">
+            <li>• 持卡在平台商家消费，在商家优惠基础上，可享银行随机立减券</li>
+        </ul>
+       </div>
+
+    <!-- ========== 1. 宝坤烧烤 ========== -->
+    <div class="card">
+        <div class="card-header">
+            <div class="title"><span class="emoji">🍢</span> 宝坤烧烤（三店通用）</div>
+            <div class="arrow">⌵</div>
+        </div>
+        <div class="card-content">
+            <div class="coupon-item">✅ 免费办理门店电子会员</div>
+            <div class="coupon-item">✅ 会员菜品基础上，<span class="highlight">再享85折优惠</span></div>
+            <div class="info-line">📍 永安店：龙沙区永安大街2号宝坤烧烤三楼 | 电话：6108899 / 13504524588</div>
+            <div class="info-line">📍 东阿味道驴肉馆：龙沙区宝坤烧烤二楼 | 电话：6017111 / 13351428686</div>
+            <div class="info-line">📍 家庭店：龙沙区三合家园A区东门 | 电话：13359741376</div>
+        </div>
+    </div>
+
+    <!-- ========== 2. 飞鹤乳业 ========== -->
+    <div class="card">
+        <div class="card-header">
+            <div class="title"><span class="emoji">🥛</span> 飞鹤乳业</div>
+            <div class="arrow">⌵</div>
+        </div>
+        <div class="card-content">
+            <div class="coupon-item">✅ 免费参观飞鹤工厂、免费品鉴鲜奶</div>
+            <div class="coupon-item">✅ 每月21日专属社群<span class="highlight">团购价低于市场价</span></div>
+            <div class="info-line">📍 地址：玉坤小区3号楼</div>
+            <div class="info-line">📞 电话：13204525559</div>
+            <div class="info-line">⏰ 营业时间：8:30 - 17:30</div>
+            <div class="small-note">🔒 群内价格请勿对外传播</div>
+        </div>
+    </div>
+
+    <!-- ========== 3. 嘉华超市 ========== -->
+    <div class="card">
+        <div class="card-header">
+            <div class="title"><span class="emoji">🛒</span> 嘉华超市</div>
+            <div class="arrow">⌵</div>
+        </div>
+        <div class="card-content">
+            <div class="coupon-item">✅ 日常消费<span class="highlight">97折</span>（烟酒除外）</div>
+            <div class="coupon-item">✅ 每月23日，97折基础上<span class="highlight">再享9折</span></div>
+            <div class="info-line">📍 喜庆路店：龙沙区鹤翔体育文化广场一期A6号楼（市一中南门）| 电话：0452-8665559 | 营业：8:00-21:00</div>
+            <div class="info-line">📍 新文路店：龙沙区新文路11号（工人文化宫）| 电话：0452-2431123 | 营业：8:00-21:00</div>
+        </div>
+    </div>
+
+    <!-- ========== 4. 双丰旅游公司 ========== -->
+    <div class="card">
+        <div class="card-header">
+            <div class="title"><span class="emoji">🚌</span> 双丰旅游公司</div>
+            <div class="arrow">⌵</div>
+        </div>
+        <div class="card-content">
+            <div class="coupon-item">🎫 线路优惠：长线团优惠<span class="highlight">50元</span>，短线团优惠<span class="highlight">10元</span>，一日游优惠<span class="highlight">5元</span></div>
+            <div class="coupon-item">✅ 免费旅游宣讲、文化交流演出机会</div>
+            <div class="coupon-item">✅ 独立团享<span class="highlight">火车站绿色进站通道</span></div>
+            <div class="coupon-item">⭐ 承诺：无低价团、无强制购物、不临时加价</div>
+            <div class="info-line">📍 地址：龙沙区龙华路99号农垦宾馆1楼</div>
+            <div class="info-line">📞 电话：0452-2424177 / 2424100 / 2445900</div>
+        </div>
+    </div>
+
+    <!-- ========== 5. 潮玩悦界 ========== -->
+    <div class="card">
+        <div class="card-header">
+            <div class="title"><span class="emoji">🎮</span> 潮玩悦界</div>
+            <div class="arrow">⌵</div>
+        </div>
+        <div class="card-content">
+            <div class="coupon-item">🎟️ 潮玩区单人线上价99元 → <span class="highlight">优惠价79元</span>（线下支付）</div>
+            <div class="coupon-item">✅ 负一层水吧<span class="highlight">专属休息区</span></div>
+            <div class="coupon-item">⭐ 承诺：透明收费、适老化引导、不诱导充值</div>
+            <div class="info-line">📍 地址：龙沙区永安大街109号华美家居广场一层/负一层</div>
+            <div class="info-line">📞 电话：19997525671（马经理）</div>
+            <div class="info-line">⏰ 营业时间：9:30 - 22:00</div>
+        </div>
+    </div>
+
+    <!-- ========== 6. 附属二院 ========== -->
+    <div class="card">
+        <div class="card-header">
+            <div class="title"><span class="emoji">🏥</span> 附属二院</div>
+            <div class="arrow">⌵</div>
+        </div>
+        <div class="card-content">
+            <div class="coupon-item">🩺 门诊普通号/专家号<span class="highlight">免挂号费</span>（急诊除外）</div>
+            <div class="coupon-item">✅ 全程就诊引导服务（一站式服务中心办理）</div>
+            <div class="coupon-item">💰 自费体检套餐<span class="highlight">6折优惠</span></div>
+            <div class="coupon-item">📱 公众号定期发送健康科普</div>
+            <div class="info-line">📅 免挂号时间：工作日日间（16:30-次日8:00及节假日除外）</div>
+            <div class="info-line">📅 体检时间：周一至周五全天，周六8:00-11:30（节假日除外）</div>
+        </div>
+    </div>
+
+    <!-- ========== 7. 齐泰医药 ========== -->
+    <div class="card">
+        <div class="card-header">
+            <div class="title"><span class="emoji">💊</span> 齐泰医药</div>
+            <div class="arrow">⌵</div>
+        </div>
+        <div class="card-content">
+            <div class="coupon-item">💰 全场<span class="highlight">9折</span>（特价除外）</div>
+            <div class="coupon-item">✅ 免费测血压血糖、养生茶水</div>
+            <div class="coupon-item">👵 60周岁以上<span class="highlight">优待窗口、免排队</span></div>
+            <div class="coupon-item">🌿 三家诊所免费提供糖尿病/高血压干预治疗及理疗体验</div>
+            <div class="coupon-item">🏠 可预约健康讲座场地（每月1次，提前15天）</div>
+            <div class="info-line">📍 永安店：龙沙区永安小区2号楼 | 电话：0452-2434567</div>
+            <div class="info-line">📍 中央公园店：建华区中央公园售楼处 | 电话：18604620275</div>
+            <div class="info-line">📍 西园店：建华区星光村96号星光菜市场旁 | 电话：15545681902</div>
+            <div class="info-line">⏰ 营业时间：7:00 - 21:00</div>
+        </div>
+    </div>
+
+    <!-- ========== 8. 齐泰健康慈安医院 ========== -->
+    <div class="card">
+        <div class="card-header">
+            <div class="title"><span class="emoji">🏩</span> 齐泰健康慈安医院</div>
+            <div class="arrow">⌵</div>
+        </div>
+        <div class="card-content">
+            <div class="coupon-item">🔥 艾灸（脐灸）原价69元 → <span class="highlight">9.9元/次</span></div>
+            <div class="coupon-item">💆 拔罐9.9元/次 &nbsp;|&nbsp; 心电图<span class="highlight">1元</span>（下午接待）</div>
+            <div class="coupon-item">✅ 免费测血压、养生茶水、疼痛理疗全天免费体验</div>
+            <div class="coupon-item">👵 60周岁以上优先窗口、免排队</div>
+            <div class="coupon-item">🏠 可预约健康讲座场地（每月2次，提前15天）</div>
+        </div>
+    </div>
+
+    <!-- ========== 9. 丰恒中医院 ========== -->
+    <div class="card">
+        <div class="card-header">
+            <div class="title"><span class="emoji">🏥</span> 丰恒中医院</div>
+            <div class="arrow">⌵</div>
+        </div>
+        <div class="card-content">
+            <div class="coupon-item">👩 妇科检查套餐（阴道镜+内检+分泌物）<span class="highlight">39.9元</span></div>
+            <div class="coupon-item">💆 拔罐/刮痧9.9元/次 &nbsp;|&nbsp; 心电图<span class="highlight">1元</span>（下午接待）</div>
+            <div class="coupon-item">✅ 免费测血压血糖、养生茶水、疼痛理疗全天免费体验</div>
+            <div class="coupon-item">👵 60周岁以上优先窗口、免排队</div>
+            <div class="coupon-item">🏠 可预约健康讲座场地（每月2次）</div>
+        </div>
+    </div>
+
+    <footer>
+        🧡 持银龄乐学卡 · 暖心优惠 🧡
+    </footer>
+</div>
+
+<script>
+    document.querySelectorAll('.card').forEach(card => {
+        const header = card.querySelector('.card-header');
+        header.addEventListener('click', () => {
+            card.classList.toggle('active');
+        });
+    });
+</script>
+</body>
+</html>
